@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz Sejarah Eropa — 50 Soal Sulit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg1:#0f1724;--bg2:#0b1220;--card:#0b1220;--accent1:#7c3aed;--accent2:#2563eb;--text:#e6eef8}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:var(--text);background:linear-gradient(180deg,#081229 0%,#071428 60%)}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:36px}
+    .card{width:980px;max-width:96%;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:22px;box-shadow:0 14px 40px rgba(2,6,23,0.6);backdrop-filter: blur(6px);border:1px solid rgba(255,255,255,0.03)}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:20px;box-shadow:0 8px 28px rgba(124,58,237,0.18);animation:float 4s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+    h1{margin:0;font-size:20px}
+    .lead{color:rgba(230,238,248,0.8);font-size:13px;margin-top:4px}
+    .meta{margin-left:auto;text-align:right;color:rgba(230,238,248,0.6);font-size:13px}
+
+    .board{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    @media(max-width:920px){.board{grid-template-columns:1fr}}
+
+    .main-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .start-screen{display:flex;flex-direction:column;align-items:center;gap:12px;padding:18px}
+    .btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));border:none;color:white;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:rgba(230,238,248,0.8)}
+
+    .progress{height:10px;background:rgba(255,255,255,0.03);border-radius:999px;overflow:hidden;margin-bottom:12px}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent1),var(--accent2));width:0%;transition:width .45s ease}
+    .q{font-size:18px;font-weight:700;margin:8px 0 14px}
+    .choices{display:grid;gap:10px}
+    .choice{background:rgba(255,255,255,0.02);border-radius:10px;padding:12px;border:1px solid rgba(255,255,255,0.03);cursor:pointer;transition:transform .12s,box-shadow .12s}
+    .choice:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .choice.correct{background:linear-gradient(90deg,#0f5132,#164e3f);color:#dfffe6;border:1px solid rgba(0,0,0,0.3)}
+    .choice.wrong{background:linear-gradient(90deg,#4c1f1f,#6b1b1b);color:#ffdfe2;border:1px solid rgba(0,0,0,0.3)}
+
+    .side{display:flex;flex-direction:column;gap:12px}
+    .card-box{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .score{font-size:28px;font-weight:800;color:var(--accent1)}
+    .small{font-size:13px;color:rgba(230,238,248,0.7)}
+
+    footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:rgba(230,238,248,0.6);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <div class="logo">BQ</div>
+        <div>
+          <h1>Belajar Quiz — Sejarah Eropa (Sulit)</h1>
+          <div class="lead">50 soal — tingkat menantang — jawaban diacak</div>
+        </div>
+        <div class="meta">Pembuat: <strong>Mr. ANUGRAH FIKRI ALZUHRI</strong><br>© 2025</div>
+      </header>
+
+      <div class="board">
+        <main class="main-card">
+          <!-- Start -->
+          <div id="start" class="start-screen">
+            <h2 style="margin:0">Selamat datang</h2>
+            <div class="small">Quiz 50 soal — Sejarah Eropa (sulit). Pilihan jawaban akan diacak tiap soal.</div>
+            <button id="startBtn" class="btn">Mulai Quiz</button>
+          </div>
+
+          <!-- Quiz -->
+          <div id="quiz" style="display:none">
+            <div class="progress"><i id="prog"></i></div>
+            <div class="q" id="qtext">Memuat soal...</div>
+            <div class="choices" id="choices"></div>
+            <div style="display:flex;gap:10px;margin-top:12px;align-items:center">
+              <button id="nextBtn" class="btn" disabled>Lanjut</button>
+              <button id="homeBtn" class="btn ghost">Beranda</button>
+              <div style="margin-left:auto" class="small">Soal <span id="idx">0</span>/50</div>
+            </div>
+          </div>
+
+          <!-- End -->
+          <div id="end" style="display:none;text-align:center;padding:12px">
+            <h2>Selesai!</h2>
+            <p id="result" class="small"></p>
+            <button id="restartBtn" class="btn">Main Lagi</button>
+          </div>
+        </main>
+
+        <aside class="side">
+          <div class="card-box">
+            <div class="small">Skor</div>
+            <div class="score" id="score">0</div>
+            <div class="small" style="margin-top:8px">Benar: <span id="correct">0</span></div>
+          </div>
+
+          <div class="card-box">
+            <div class="small">Petunjuk</div>
+            <div class="small" style="margin-top:8px">Jawaban benar akan disorot; soal dan pilihan diacak untuk setiap sesi.</div>
+          </div>
+        </aside>
+      </div>
+
+      <footer>
+        <div class="small">Font: Poppins • Desain modern</div>
+        <div class="small">by Mr. ANUGRAH FIKRI ALZUHRI</div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // 50 soal sulit Sejarah Eropa (format: q, a: [options], correct index)
+    const questions = [
+      {q: "Perjanjian Verdun (843) membagi Kekaisaran Karoling menjadi berapa bagian?", a:["2","3","4","5"], correct:1},
+      {q: "Siapa yang memimpin pasukan Normandia dalam Pertempuran Hastings (1066)?", a:["Harald Hardrada","William the Conqueror","Edward the Confessor","Tostig Godwinson"], correct:1},
+      {q: "Edict of Nantes (1598) memberi kebebasan beribadah kepada kelompok mana di Prancis?", a:["Huguenot (Protestan)","Katolik konservatif","Ortodox Timur","Anabaptis"], correct:0},
+      {q: "Konsep 'cuius regio, eius religio' diperkuat oleh perjanjian apa?", a:["Augsburg 1555","Westphalia 1648","Versailles 1783","Utrecht 1713"], correct:0},
+      {q: "Siapa tokoh utama di balik politik 'raison d'État' dalam Prancis abad ke-17?", a:["Cardinal Richelieu","Machiavelli","Jean Bodin","Colbert"], correct:0},
+      {q: "Pertempuran Mohács (1526) menyebabkan runtuhnya kerajaan mana di Eropa Tengah?", a:["Hungaria","Bohemia","Polandia","Croatia"], correct:0},
+      {q: "Bulla kepausan 'Unam Sanctam' (1302) menegaskan apa?", a:["Supremasi kepausan atas monarki sekuler","Hak untuk memungut pajak","Larangan Perang Salib","Penggabungan gereja dan negara"], correct:0},
+      {q: "Union of Kalmar (1397) menyatukan kerajaan-kerajaan mana?", a:["Denmark, Norwegia, Swedia","Denmark, Prusia, Polandia","Swedia, Finlandia, Rusia","Norwegia, Islandia, Irlandia"], correct:0},
+      {q: "Tujuan Synod of Whitby (664) terutama menyangkut masalah apa?", a:["Penentuan tanggal Paskah dan praktik liturgi","Pembatasan pajak gereja","Penetapan raja Anglo-Saxon","Kode hukum Saxon"], correct:0},
+      {q: "Kontroversi Investitur melibatkan siapa melawan siapa?", a:["Kaisar Henry IV vs Paus Gregory VII","Raja John vs Paus Innocent III","Frederick II vs Sultan Seljuk","Philip II vs Paus Urban II"], correct:0},
+      {q: "Perang Schmalkaldic (1546–1547) adalah konflik antara siapa?", a:["Kekaisaran Habsburg (Charles V) vs Liga Schmalkaldic Protestan","Prancis vs Habsburg","Inggris vs Skotlandia","Venetia vs Ottoman"], correct:0},
+      {q: "Traktat Karlowitz (1699) mengakui penyerahan wilayah mana kepada Habsburg?", a:["Hungaria & sebagian Balkan","Polandia","Italia Utara","Kepulauan Baltic"], correct:0},
+      {q: "Siapa raja Polandia-Lithuania yang memimpin bantuan di Pertempuran Vienna (1683)?", a:["Jan III Sobieski","Casimir IV","Sigismund III","John II"], correct:0},
+      {q: "Jean-Baptiste Colbert dikenal karena menekankan kebijakan ekonomi apa?", a:["Merkantilisme","Liberalisme pasar","Komunalisme","Sosialisme agraria"], correct:0},
+      {q: "Perjanjian Campo Formio (1797) menandai konsesi besar antara Prancis dan siapa?", a:["Austria","Prusia","Spanyol","Rusia"], correct:0},
+      {q: "Concordat of Worms (1122) menyelesaikan konflik apa?", a:["Masalah investitur simoni antara paus dan kaisar","Perang Salib pertama","Konflik perdagangan Hanseatic","Perjanjian perbatasan Italia"], correct:0},
+      {q: "Liga Hanseatic adalah liga perdagangan yang berpusat di laut mana?", a:["Laut Baltik","Laut Tengah","Laut Utara","Laut Hitam"], correct:0},
+      {q: "Siapa penulis 'The Spirit of the Laws' (1748) yang mempengaruhi teori pembagian kekuasaan?", a:["Montesquieu","Voltaire","Rousseau","Diderot"], correct:0},
+      {q: "Perjanjian Utrecht (1713) memberikan hak berjangka Inggris atas kawasan apa?", a:["Gibraltar","Sicilia","Calais","Corsica"], correct:0},
+      {q: "Peter the Great dikenal karena memindahkan ibu kota Rusia ke kota apa?", a:["Moscow","St. Petersburg","Kiev","Novgorod"], correct:1},
+      {q: "Istilah 'Springtime of Nations' merujuk pada peristiwa apa?", a:["Revolusi 1848","Perdamaian Westphalia","Kongres Wina","Perang Napoleon"], correct:0},
+      {q: "Siapa yang memimpin ekspedisi 'Seribu' (Expedition of the Thousand) dalam penyatuan Italia?", a:["Giuseppe Garibaldi","Camillo Cavour","Giuseppe Mazzini","Victor Emmanuel II"], correct:0},
+      {q: "Pertempuran Lepanto (1571) signifikan karena apa?", a:["Kekalahan armada Ottoman oleh Liga Suci katolik","Kemenangan Ottoman di Mediterania","Invasi Spanyol ke Inggris","Penaklukan Malta"], correct:0},
+      {q: "Perjanjian Tordesillas (1494) membagi wilayah penjelajahan antara Spanyol dan siapa?", a:["Portugal","Prancis","Inggris","Belanda"], correct:0},
+      {q: "Siapa ratu Inggris ketika Armada Spanyol disergap tahun 1588?", a:["Elizabeth I","Mary I","Anne","Catherine"], correct:0},
+      {q: "Pemberontakan di Belanda melawan Spanyol sebagian besar dipicu oleh isu apa?", a:["Represi agama Protestan","Krisis pangan","Invasian Prancis","Pajak laut"], correct:0},
+      {q: "Thomas Hobbes menulis karya politik besar berjudul?", a:["Leviathan","Two Treatises of Government","The Social Contract","Common Sense"], correct:0},
+      {q: "Jean-Jacques Rousseau paling dikenal karena gagasan apa?", a:["Konsep kontrak sosial","Teori gravitasi","Teori evolusi","Hukum utilitas"], correct:0},
+      {q: "Siapa komandan Kristen yang memimpin pasukan ke Vienna 1683 (dikenal sebagai pahlawan Polandia)?", a:["Jan III Sobieski","Eugene of Savoy","Prince of Orange","Charles XII"], correct:0},
+      {q: "Perang Mawar di Inggris adalah konflik internal antara keluarga apa?", a:["York dan Lancaster","Plantagenet dan Tudor","Stuart dan Hanover","Norman dan Saxon"], correct:0},
+      {q: "Proklamasi Kekaisaran Jerman 1871 terjadi di istana mana?", a:["Versailles","Berlin","Frankfurt","Wien"], correct:0},
+      {q: "Siapa yang dijuluki 'Iron Chancellor' dan memainkan peran penting dalam penyatuan Jerman?", a:["Otto von Bismarck","Frederick the Great","Kaiser Wilhelm I","Metternich"], correct:0},
+      {q: "Tragedi Bloody Sunday (1905) di Rusia memicu gelombang protes — di kota mana terjadi?", a:["Moscow","St. Petersburg","Kiev","Odessa"], correct:1},
+      {q: "Perjanjian Maastricht (1992) berhubungan dengan pembentukan apa?", a:["Uni Eropa","NATO","PBB","Warsaw Pact"], correct:0},
+      {q: "Siapa kaisar Bizantium terakhir saat jatuhnya Konstantinopel 1453?", a:["Constantine XI Palaiologos","Justinian I","Alexios I Komnenos","Basil II"], correct:0},
+      {q: "Paus Urban II menyerukan apa pada Konsili Clermont 1095?", a:["Perang Salib Pertama","Pembentukan Ordo Templar","Pendirian Universitas","Pemberlakuan Indulgensi"], correct:0},
+      {q: "Perdamaian Westphalia (1648) dikenal karena apa?", a:["Mengakhiri Perang Tiga Puluh Tahun","Mengakhiri Perang Seratus Tahun","Mendirikan Liga Hanseatic","Memulai Renaisans"], correct:0},
+      {q: "Siapa penulis 'The Prince' (Il Principe), karya politik Renaisans?", a:["Niccolò Machiavelli","Dante Alighieri","Petrarch","Baldassare Castiglione"], correct:0},
+      {q: "Perjanjian Versailles (1919) paling berat menimpa negara apa?", a:["Jerman","Austria","Hungaria","Turki"], correct:0},
+      {q: "Keluarga Medici terkenal karena peran mereka sebagai pelindung seni di kota mana?", a:["Florence","Venice","Milan","Rome"], correct:0},
+      {q: "Siapa yang memperkenalkan dan menyebarluaskan mesin cetak modern di Eropa?", a:["Johannes Gutenberg","Aldus Manutius","William Caxton","Petrus Perusinus"], correct:0},
+      {q: "Teori heliosentris yang menantang kosmologi geosentris awal digagas oleh siapa?", a:["Nicolaus Copernicus","Ptolemy","Galileo","Kepler"], correct:0},
+      {q: "Revolusi Hungaria 1956 dipadamkan oleh intervensi militer dari negara mana?", a:["Uni Soviet","Yugoslavia","Rumania","Polandia"], correct:0},
+      {q: "Pertempuran Stalingrad (1942–43) menjadi titik balik di front mana?", a:["Front Timur (melawan Jerman)","Front Barat","Mediterania","Afrika Utara"], correct:0},
+      {q: "Perang Krimea (1853–1856) mempertemukan Rusia melawan koalisi termasuk negara mana?", a:["Inggris dan Prancis","Prusia dan Austria","Spanyol dan Italia","Belanda dan Swedia"], correct:0},
+      {q: "Pemimpin Bolshevik yang memimpin Revolusi Oktober 1917 adalah siapa?", a:["Vladimir Lenin","Leon Trotsky","Joseph Stalin","Alexander Kerensky"], correct:0},
+      {q: "Perang Tujuh Tahun (1756–1763) sebagian besar berakhir dengan perjanjian apa?", a:["Paris 1763","Augsburg 1759","Versailles 1761","Utrecht 1760"], correct:0},
+      {q: "Pelukis Renaisans yang melukis 'Perjamuan Terakhir' adalah siapa?", a:["Leonardo da Vinci","Michelangelo","Raphael","Titian"], correct:0},
+      {q: "Negara mana yang pertama kali memproklamasikan republik modern lewat Revolusi?", a:["Prancis (1792)","Belanda","Swiss","Amerika Serikat"], correct:0},
+      {q: "Kongres Wina (1814–1815) bertujuan untuk apa setelah era Napoleon?", a:["Mengembalikan keseimbangan kekuasaan di Eropa","Menyebarkan nasionalisme","Mendirikan Liga Bangsa-bangsa","Melaksanakan revolusi liberal"], correct:0}
+    ];
+
+    // state
+    let idx = 0, score = 0, correctCount = 0, answered = false;
+
+    // refs
+    const startBtn = document.getElementById('startBtn');
+    const startEl = document.getElementById('start');
+    const quizEl = document.getElementById('quiz');
+    const endEl = document.getElementById('end');
+    const qtext = document.getElementById('qtext');
+    const choices = document.getElementById('choices');
+    const nextBtn = document.getElementById('nextBtn');
+    const homeBtn = document.getElementById('homeBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const prog = document.getElementById('prog');
+    const idxEl = document.getElementById('idx');
+    const scoreEl = document.getElementById('score');
+    const correctEl = document.getElementById('correct');
+    const resultEl = document.getElementById('result');
+
+    function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+    startBtn.addEventListener('click', ()=>{
+      startEl.style.display='none'; quizEl.style.display='block'; idx=0; score=0; correctCount=0; scoreEl.textContent='0'; correctEl.textContent='0'; shuffle(questions); render();
+    });
+
+    homeBtn.addEventListener('click', ()=>{quizEl.style.display='none'; startEl.style.display='flex';});
+    restartBtn.addEventListener('click', ()=>{endEl.style.display='none'; startEl.style.display='flex';});
+
+    function render(){
+      answered=false; nextBtn.disabled=true; const cur = questions[idx]; qtext.textContent = cur.q; choices.innerHTML='';
+      // prepare options with original indices
+      let opts = cur.a.map((t,i)=>({t, i})); shuffle(opts);
+      opts.forEach(o=>{
+        const btn = document.createElement('div'); btn.className='choice'; btn.textContent = o.t; btn.setAttribute('data-ori', o.i);
+        btn.addEventListener('click', ()=> select(parseInt(btn.getAttribute('data-ori')), btn)); choices.appendChild(btn);
+      });
+      idxEl.textContent = (idx+1) + '';
+      prog.style.width = Math.round((idx/questions.length)*100) + '%';
+    }
+
+    function select(origIndex, btn){
+      if(answered) return; answered=true; const cur = questions[idx]; const nodes = Array.from(document.querySelectorAll('.choice'));
+      nodes.forEach(n=>n.style.pointerEvents='none');
+      if(origIndex===cur.correct){ btn.classList.add('correct'); score+=10; correctCount+=1; scoreEl.textContent=score; correctEl.textContent=correctCount; }
+      else{ btn.classList.add('wrong'); const correctBtn = document.querySelector(`.choice[data-ori='${cur.correct}']`); if(correctBtn) correctBtn.classList.add('correct'); }
+      nextBtn.disabled=false;
+    }
+
+    nextBtn.addEventListener('click', ()=>{
+      idx++; if(idx<questions.length){ render(); } else { finish(); }
+    });
+
+    function finish(){ quizEl.style.display='none'; endEl.style.display='block'; resultEl.textContent = `Kamu menjawab ${correctCount} benar dari ${questions.length} soal. Skor: ${score}`; }
+
+  </script>
+</body>
+</html>
